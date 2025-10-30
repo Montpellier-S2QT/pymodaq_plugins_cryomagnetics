@@ -19,14 +19,15 @@ pymodaq_plugins_template
     :target: https://github.com/PyMoDAQ/pymodaq_plugins_template/actions/workflows/Test.yml
 
 
-Use this template to create a repository on your account and start the development of your own PyMoDAQ plugin!
+PyMoDAQ plugins to control Cryomagnetics instruments. It includes only the LM510 Helium sensor for the moment.
 
 
 Authors
 =======
 
-* First Author  (myemail@xxx.org)
-* Other author (myotheremail@xxx.org)
+* Aurore Finco (aurore.finco@umontpellier.fr)
+* Carolin Schrader (carolin.schrader@umontpellier.fr)
+* Florie Mesple (florie.mesple@gmail.com)
 
 .. if needed use this field
 
@@ -49,20 +50,15 @@ Below is the list of instruments included in this plugin
 Actuators
 +++++++++
 
-* **yyy**: control of yyy actuators
-* **xxx**: control of xxx actuators
 
 Viewer0D
 ++++++++
 
-* **yyy**: control of yyy 0D detector
-* **xxx**: control of xxx 0D detector
+* **LM510**: control of the Helium Level Sensor LM510
 
 Viewer1D
 ++++++++
 
-* **yyy**: control of yyy 1D detector
-* **xxx**: control of xxx 1D detector
 
 
 Viewer2D
@@ -83,6 +79,7 @@ Extensions
 Installation instructions
 =========================
 
-* PyMoDAQ’s version.
-* Operating system’s version.
-* What manufacturer’s drivers should be installed to make this plugin run?
+
+* PyMoDAQ version 5.0.0 or above.
+* Requires pylablib
+* Tested using a RS232 connection.

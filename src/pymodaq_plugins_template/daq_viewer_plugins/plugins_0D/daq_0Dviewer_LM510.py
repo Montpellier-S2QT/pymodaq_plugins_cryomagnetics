@@ -7,18 +7,11 @@ from pymodaq_gui.parameter import Parameter
 from pymodaq.control_modules.viewer_utility_classes import DAQ_Viewer_base, comon_parameters, main
 from pymodaq.utils.data import DataFromPlugins
 
-class PythonWrapperOfYourInstrument:
-    #  TODO Replace this fake class with the import of the real python wrapper of your instrument
-    pass
+from pylablib.devices import Cryomagnetics
+import pylablib as pll
 
-# TODO:
-# (1) change the name of the following class to DAQ_0DViewer_TheNameOfYourChoice
-# (2) change the name of this file to daq_0Dviewer_TheNameOfYourChoice ("TheNameOfYourChoice" should be the SAME
-#     for the class name and the file name.)
-# (3) this file should then be put into the right folder, namely IN THE FOLDER OF THE PLUGIN YOU ARE DEVELOPING:
-#     pymodaq_plugins_my_plugin/daq_viewer_plugins/plugins_0D
 
-class DAQ_0DViewer_Template(DAQ_Viewer_base):
+class DAQ_0DViewer_LM510(DAQ_Viewer_base):
     """ Instrument plugin class for a OD viewer.
     
     This object inherits all functionalities to communicate with PyMoDAQ’s DAQ_Viewer module through inheritance via
@@ -41,13 +34,21 @@ class DAQ_0DViewer_Template(DAQ_Viewer_base):
 
     """
     params = comon_parameters+[
-        ## TODO for your custom plugin: elements to be added here as dicts in order to control your custom stage
+        {'title': 'Address:', 'name': 'address', 'type': 'str',
+                 'value': 'COM6', 'readonly': False},
+        {'title': 'Readout Mode:', 'name': 'readout_mode', 'type': 'list',
+                'limits': ['OFF','', '', ''], 'readonly': False},
+        {'title': 'Readout Rate [s]:', 'name': 'readout_rate', 'type': 'float',
+                'value': '120', 'readonly': False},
+        {'title': 'Display units:', 'name': 'display_units', 'type': 'list',
+             'limits': ['cm','in', '%'], 'readonly': False},
+        ## TODO BOOST ?
         ]
 
     def ini_attributes(self):
         #  TODO declare the type of the wrapper (and assign it to self.controller) you're going to use for easy
         #  autocompletion
-        self.controller: PythonWrapperOfYourInstrument = None
+        self.controller: LM510 = None
 
         #TODO declare here attributes you want/need to init with a default value
         pass
@@ -82,11 +83,9 @@ class DAQ_0DViewer_Template(DAQ_Viewer_base):
             False if initialization failed otherwise True
         """
 
-        raise NotImplementedError  # TODO when writing your own plugin remove this line and modify the one below
         if self.is_master:
-            self.controller = PythonWrapperOfYourInstrument()  #instantiate you driver with whatever arguments are needed
-            self.controller.open_communication() # call eventual methods
-            initialized = self.controller.a_method_or_atttribute_to_check_if_init()  # TODO
+            self.controller = Cryomagnetics.LM510(self.settings.child("address").value())#baud_rate = 9600, com_port =
+
         else:
             self.controller = controller
             initialized = True
@@ -104,10 +103,7 @@ class DAQ_0DViewer_Template(DAQ_Viewer_base):
     def close(self):
         """Terminate the communication protocol"""
         ## TODO for your custom plugin
-        raise NotImplementedError  # when writing your own plugin remove this line
-        if self.is_master:
-            #  self.controller.your_method_to_terminate_the_communication()  # when writing your own plugin replace this line
-            ...
+        self.controller.close()
 
     def grab_data(self, Naverage=1, **kwargs):
         """Start a grab from the detector
